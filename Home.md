@@ -2,7 +2,7 @@ Welcome to the BattleRegeneration wiki!
 
 There is not much on the coding side of the mod, but with experimental localization implemented, you can now write your own localized XML files!
 
-## Tranlation keys (and English Translation)
+## Localization keys (and English Translation)
 All keys are defined in a partial definition of the `BattleRegenSettings` class.
 ```csharp
 internal const string ModNameText   = "{=BattleRegen_ModNameText}Battle Regeneration",
