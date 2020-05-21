@@ -1,6 +1,8 @@
 Welcome to the BattleRegeneration wiki!
 
-There is not much on the coding side of the mod, but with experimental localization implemented, you can now write your own localized XML files!
+There is not much on the coding side of the mod, but with localization implemented, you can now write your own localized XML files!
+
+Note: while MCM supposedly offers TW localization support, this is the first time I've tried it out, so I deem the support to be experimental.
 
 ## Localization keys (and English translation)
 All keys are defined in a partial definition of the `BattleRegenSettings` class.
