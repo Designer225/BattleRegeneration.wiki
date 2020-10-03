@@ -9,7 +9,7 @@ public abstract class Formula : IComparable<Formula>
 ```
 Inheritance [Object](https://docs.microsoft.com/en-us/dotnet/api/system.object) -> Formula
 
-Implements [IComparable](https://docs.microsoft.com/en-us/dotnet/api/system.icomparable-1)\<Formula\>
+Implements [IComparable](https://docs.microsoft.com/en-us/dotnet/api/system.icomparable-1)\<[Formula]()\>
 
 ## Examples
 Directly copied from 00_builtin.battleregen.cs:
