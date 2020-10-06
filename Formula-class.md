@@ -106,9 +106,9 @@ The Id of the formula.
 public abstract string Id { get; }
 ```
 ### Priority
-The priority of the formula in a list of `Formula`s. A `Formula` with a lower `Priority` is placed ahead in such a list.
+The priority of the formula in a list of `Formula`s. A `Formula` with a lower `Priority` is placed ahead in such a list. The default value is 0.
 ```csharp
-public abstract int Priority { get; }
+public virtual int Priority => 0;
 ```
 ## Methods
 ### ToString()
