@@ -101,7 +101,7 @@ The name of the formula.
 public abstract string Name { get; }
 ```
 ### Id
-The Id of the formula.
+The ID of the formula.
 ```csharp
 public abstract string Id { get; }
 ```
