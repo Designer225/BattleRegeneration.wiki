@@ -95,6 +95,11 @@ namespace BattleRegen.Formulas
 ```
 
 ## Properties
+### Formulas
+Returns a list of formulas loaded by the mod.
+```csharp
+public static IEnumerable<Formula> Formulas { get; }
+```
 ### Name
 The name of the formula.
 ```csharp
@@ -119,17 +124,40 @@ public override string ToString()
 ### Calculate(Agent, Double, Double)
 Performs calculation with this formula, given the parameters, and returns a value. Subclasses must provide their own implementations of this method.
 ```csharp
-public abstract double Calculate(Agent agent, double regenRate, double regenTime);
+public abstract double Calculate(TaleWorlds.MountAndBlade.Agent agent, double regenRate, double regenTime);
 ```
-### GetFormulas()
-Reads and loads all files with the ```battleregen.cs``` suffix, compiles them, creates an instance of each subtype of ```Formula``` within the compiled code, and returns the instances. This will only happen once; subsequent calls will return the formulas created by the first call.
-```csharp
-public static DefaultDropdown<Formula> GetFormulas()
-```
+#### Parameters
+* `agent` TaleWorlds.MountAndBlade.Agent - The agent whose stat will be used for calculation.
+* `regenRate` [Double](https://docs.microsoft.com/en-us/dotnet/api/system.double) - The regeneration rate for the specified agent.
+* `regenTime` [Double](https://docs.microsoft.com/en-us/dotnet/api/system.double) - The time it takes for the specified agent to be fully healed from zero.
+#### Returns
+[Double](https://docs.microsoft.com/en-us/dotnet/api/system.double) - The modified regeneration rate.
 ### CompareTo()
 Compares the current formula with the other formula. Formulas are sorted first by `Priority` and then by `Id`.
 ```csharp
 public int CompareTo(Formula other)
 ```
-Implements
+#### Parameters
+* `other` Formula - The object to be compared to.
+#### Returns
+[Int32](https://docs.microsoft.com/en-us/dotnet/api/system.int32) - A value indicating the current object's relative position to the other.
+#### Implements
 [CompareTo(T)](https://docs.microsoft.com/en-us/dotnet/api/system.icomparable-1.compareto)
+### AddFormula\<T\>()
+Adds a formula, given the type parameter.
+```csharp
+public static bool AddFormula<T>() where T : Formula
+```
+#### Type Parameters
+* `T` A subtype of [Formula]().
+#### Returns
+[Boolean](https://docs.microsoft.com/en-us/dotnet/api/system.boolean) - Whether the addition is successful.
+### AddFormula(Type)
+Adds a formula, given the [Type](https://docs.microsoft.com/en-us/dotnet/api/system.type) parameter.
+```csharp
+public static bool AddFormula(Type type)
+```
+#### Parameters
+`type` [Type](https://docs.microsoft.com/en-us/dotnet/api/system.type) - A [Type](https://docs.microsoft.com/en-us/dotnet/api/system.type) representing the subtype of [Formula]().
+#### Returns
+[Boolean](https://docs.microsoft.com/en-us/dotnet/api/system.boolean) - Whether the addition is successful.
