@@ -9,7 +9,7 @@ public abstract class Formula : IComparable<Formula>
 ```
 Inheritance [Object](https://docs.microsoft.com/en-us/dotnet/api/system.object) -> Formula
 
-Implements [IComparable](https://docs.microsoft.com/en-us/dotnet/api/system.icomparable-1)\<[Formula]()\>
+Implements [IComparable](https://docs.microsoft.com/en-us/dotnet/api/system.icomparable-1)\<[Formula](#)\>
 
 ## Examples
 Directly copied from 00_builtin.battleregen.cs:
@@ -94,7 +94,7 @@ namespace BattleRegen.Formulas
 }
 ```
 ## Remarks
-There are two ways to define a formula. The first is to create a .cs file inside a module's ModuleData directory, and then declare a class that derives from [Formula]() and implements or overrides its members. The other way to define is to declare a class that derives from [Formula]() in your mod's source code.
+There are two ways to define a formula. The first is to create a .cs file inside a module's ModuleData directory, and then declare a class that derives from [Formula](#) and implements or overrides its members. The other way to define is to declare a class that derives from [Formula](#) in your mod's source code.
 
 If doing the first approach, Battle Regeneration will compile the .cs file and add an instance of the class to the available formulas. If doing the second approach, Battle Regeneration will not; you will have to call [AddFormula\<T\>()](#addformulat) or [AddFormula(Type)](#addformulatype), preferably when the game starts.
 
@@ -153,7 +153,7 @@ Adds a formula, given the type parameter.
 public static bool AddFormula<T>() where T : Formula
 ```
 #### Type Parameters
-* `T` A subtype of [Formula]().
+* `T` A subtype of [Formula](#).
 #### Returns
 [Boolean](https://docs.microsoft.com/en-us/dotnet/api/system.boolean) - Whether the addition is successful.
 ### AddFormula(Type)
@@ -162,6 +162,6 @@ Adds a formula, given the [Type](https://docs.microsoft.com/en-us/dotnet/api/sys
 public static bool AddFormula(Type type)
 ```
 #### Parameters
-`type` [Type](https://docs.microsoft.com/en-us/dotnet/api/system.type) - A [Type](https://docs.microsoft.com/en-us/dotnet/api/system.type) representing the subtype of [Formula]().
+`type` [Type](https://docs.microsoft.com/en-us/dotnet/api/system.type) - A [Type](https://docs.microsoft.com/en-us/dotnet/api/system.type) representing the subtype of [Formula](#).
 #### Returns
 [Boolean](https://docs.microsoft.com/en-us/dotnet/api/system.boolean) - Whether the addition is successful.
