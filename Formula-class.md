@@ -98,6 +98,8 @@ There are two ways to define a formula. The first is to create a .cs file inside
 
 If doing the first approach, Battle Regeneration will compile the .cs file and add an instance of the class to the available formulas. If doing the second approach, Battle Regeneration will not; you will have to call [AddFormula\<T\>()](#addformulat) or [AddFormula(Type)](#addformulatype), preferably when the game starts.
 
+Formulas are sorted, first by [`Priority`](#priority), then by [`Id`](#id). `Id` must be defined, while `Priority` defaults to 0. Formulas predefined by Battle Regeneration each have a priority of [`Int32.MinValue`](https://docs.microsoft.com/en-us/dotnet/api/system.int32.minvalue), but in most cases you do not need to override `Priority`. You must define [`Name`](#name) and [`Calculate()`](#calculateagent-double-double), as well, but that's about it.
+
 ## Properties
 ### Formulas
 Returns a list of formulas loaded by the mod.
