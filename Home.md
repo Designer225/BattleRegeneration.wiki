@@ -1,5 +1,12 @@
 Welcome to the BattleRegeneration wiki!
 
-For formulas, see [Formula class](Formula-class).
+For formula definitions, see [Formula class](Formula-class).
 
 For localization, see [Localization](Localization)
+
+## How to Create A Formula
+Some C# knowledge is required. VB support will be added in the future. [C# tutorial here.](https://www.tutorialspoint.com/csharp/index.htm)
+
+Declare a class and derive it from Formula. Make sure to add `using BattleRegen` to the top of the mod file.
+
+If defining the class in a standalone code file, put it inside the ModuleData folder of a mod. If defining the class as part of your compiled code, call Formula.AddFormula method with the type of the formula you have defined.
