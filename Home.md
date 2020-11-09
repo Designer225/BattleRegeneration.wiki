@@ -9,4 +9,4 @@ Some C# knowledge is required. VB support will be added in the future. [C# tutor
 
 Declare a class and derive it from Formula. Make sure to add `using BattleRegen` to the top of the mod file.
 
-If defining the class in a standalone code file, put it inside the ModuleData folder of a mod. If defining the class as part of your compiled code, call Formula.AddFormula method with the type of the formula you have defined.
+If defining the class in a standalone code file, it must have the suffix of `.battleregen.cs`, and you need to put it inside the ModuleData folder of a mod. If defining the class as part of your compiled code, call Formula.AddFormula method with the type of the formula you have defined.
