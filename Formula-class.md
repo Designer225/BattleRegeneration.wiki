@@ -94,7 +94,7 @@ namespace BattleRegen.Formulas
 }
 ```
 ## Remarks
-There are two ways to define a formula. The first is to create a .cs file inside a module's ModuleData directory, and then declare a class that derives from [Formula](#) and implements or overrides its members. The other way to define is to declare a class that derives from [Formula](#) in your mod's source code.
+There are two ways to define a formula. The first is to create a `.battleregen.cs` file inside a module's ModuleData directory, and then declare a class that derives from [Formula](#) and implements or overrides its members. The other way to define is to declare a class that derives from [Formula](#) in your mod's source code.
 
 If doing the first approach, Battle Regeneration will compile the .cs file and add an instance of the class to the available formulas. If doing the second approach, Battle Regeneration will not; you will have to call [AddFormula\<T\>()](#addformulat) or [AddFormula(Type)](#addformulatype), preferably when the game starts.
 
