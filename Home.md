@@ -5,7 +5,7 @@ For formula definitions, see [Formula class](Formula-class).
 For localization, see [Localization](Localization)
 
 ## How to Create A Formula
-Some C# knowledge is required. VB support will be added in the future. [C# tutorial here.](https://www.tutorialspoint.com/csharp/index.htm)
+Some C# or Visual Basic knowledge is required. [C# tutorial here.](https://www.tutorialspoint.com/csharp/index.htm) [VB tutorial here.](https://www.tutorialspoint.com/vb.net/index.htm)
 
 Declare a class and derive it from Formula. Make sure to add `using BattleRegen` to the top of the mod file.
 
