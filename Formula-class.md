@@ -12,7 +12,7 @@ Inheritance [Object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 Implements [IComparable](https://docs.microsoft.com/en-us/dotnet/api/system.icomparable-1)\<[Formula](#)\>
 
 ## Examples
-Directly copied from 00_builtin.battleregen.cs:
+C# (copied from 00_builtin.battleregen.cs)
 ```csharp
 // The following (or their VB equivalent) should be what you need to put at the top of any code file.
 using BattleRegen;
@@ -105,22 +105,49 @@ namespace BattleRegen.Formulas
     }
 
     // Sine regen formula - credit: WyrdOh (https://forums.nexusmods.com/index.php?showtopic=8702373/#entry86794963)
-    public sealed class SineFormula : Formula
-    {
-        public override string Name => "{=BattleRegen_Sine}Sine";
+    // Disabled as it is rewritten in Visual Basic and bug-fixed; see 01_vb.battleregen.vb
+    //public sealed class SineFormula : Formula
+    //{
+    //    public override string Name => "{=BattleRegen_Sine}Sine";
 
-        public override string Id => "03_Sine";
+    //    public override string Id => "03_Sine";
 
-        // Built-in values must be loaded first. Sine should be right behind EveOnline.
-        public override int Priority => int.MinValue;
+    //    // Built-in values must be loaded first. Sine should be right behind EveOnline.
+    //    public override int Priority => int.MinValue;
 
-        public override double Calculate(Agent agent, double regenRate, double regenTime)
-        {
-            double SinehealthToMaxRatio = agent.Health / agent.HealthLimit;
-            return (25 * regenRate) * (Math.Sin(Math.PI * SinehealthToMaxRatio) / 100);
-        }
-    }
+    //    public override double Calculate(Agent agent, double regenRate, double regenTime)
+    //    {
+    //        double SinehealthToMaxRatio = agent.Health / agent.HealthLimit;
+    //        return (25 * regenRate) * (Math.Sin(Math.PI * SinehealthToMaxRatio) / 100);
+    //    }
+    //}
 }
+```
+Visual Basic (copied from 01_vb.battleregen.vb)
+```vb
+' I'm not as well-versed in VB as I'm in C#. Apologies if it look bad.
+Imports BattleRegen
+Imports System
+Imports TaleWorlds.MountAndBlade
+
+Namespace BattleRegen.Formulas
+    ' Sine regen formula - credit: WyrdOh (https://forums.nexusmods.com/index.php?showtopic=8702373/#entry86794963)
+    ' Rewritten in VB as an example. I personally prefer C#, but VB works.
+    Public NotInheritable Class SineFormula
+        Inherits Formula
+        Public Overrides ReadOnly Property Name As String = "{=BattleRegen_Sine}Sine"
+
+        Public Overrides ReadOnly Property Id As String = "03_Sine"
+
+        ' Built-in values must be loaded first. Sine should be right behind EveOnline.
+        Public Overrides ReadOnly Property Priority As Integer = Integer.MinValue
+
+        Public Overrides Function Calculate(agent As Agent, regenRate As Double, regenTime As Double) As Double
+            Dim ratio As Double = agent.Health / agent.HealthLimit
+            Return 2.5 * regenRate * Math.Sin(Math.PI / 2 * ratio)
+        End Function
+    End Class
+End Namespace
 ```
 ## Remarks
 There are two ways to define a formula. The first is to create a `.battleregen.cs` file inside a module's ModuleData directory, and then declare a class that derives from [Formula](#) and implements or overrides its members. The other way to define is to declare a class that derives from [Formula](#) in your mod's source code.
