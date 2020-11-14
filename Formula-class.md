@@ -7,6 +7,11 @@ Represents a formula used by the mod for health regen calculation. When the game
 ```csharp
 public abstract class Formula : IComparable<Formula>
 ```
+```vb
+Public MustInherit Class Formula
+    Implements IComparable(Of Formula)
+```
+
 Inheritance [Object](https://docs.microsoft.com/en-us/dotnet/api/system.object) -> Formula
 
 Implements [IComparable](https://docs.microsoft.com/en-us/dotnet/api/system.icomparable-1)\<[Formula](#)\>
@@ -123,7 +128,7 @@ namespace BattleRegen.Formulas
     //}
 }
 ```
-Visual Basic (copied from 01_vb.battleregen.vb)
+VB (copied from 01_vb.battleregen.vb)
 ```vb
 ' I'm not as well-versed in VB as I'm in C#. Apologies if it look bad.
 Imports BattleRegen
@@ -162,20 +167,32 @@ Returns a list of formulas loaded by the mod.
 ```csharp
 public static IEnumerable<Formula> Formulas { get; }
 ```
+```vb
+Public Shared ReadOnly Property Formulas As IEnumerable(Of Formula)
+```
 ### Name
 The name of the formula.
 ```csharp
 public abstract string Name { get; }
+```
+```vb
+Public MustOverride ReadOnly Property Name As String
 ```
 ### Id
 The ID of the formula.
 ```csharp
 public abstract string Id { get; }
 ```
+```vb
+Public MustOverride ReadOnly Property Id As String
+```
 ### Priority
 The priority of the formula in a list of `Formula`s. A `Formula` with a lower `Priority` is placed ahead in such a list. The default value is 0.
 ```csharp
 public virtual int Priority => 0;
+```
+```vb
+Public Overridable ReadOnly Property Priority As Integer = 0
 ```
 ## Methods
 ### ToString()
@@ -183,10 +200,16 @@ Returns the localized name of the formula.
 ```csharp
 public override string ToString()
 ```
+```vb
+Public Overrides Function ToString() As String
+```
 ### Calculate(Agent, Double, Double)
 Performs calculation with this formula, given the parameters, and returns a value. Subclasses must provide their own implementations of this method.
 ```csharp
 public abstract double Calculate(TaleWorlds.MountAndBlade.Agent agent, double regenRate, double regenTime);
+```
+```vb
+Public MustOverride Function Calculate(agent As TaleWorlds.MountAndBlade.Agent, regenRate As Double, regenTime As Double) As Double
 ```
 #### Parameters
 * `agent` TaleWorlds.MountAndBlade.Agent - The agent whose stat will be used for calculation.
@@ -199,6 +222,9 @@ Compares the current formula with the other formula. Formulas are sorted first b
 ```csharp
 public int CompareTo(Formula other)
 ```
+```vb
+Public Function CompareTo(other As Formula) As Integer Implements System.IComparable(Of BattleRegen.Formula).CompareTo
+```
 #### Parameters
 * `other` Formula - The object to be compared to.
 #### Returns
@@ -210,6 +236,9 @@ Adds a formula, given the type parameter.
 ```csharp
 public static bool AddFormula<T>() where T : Formula
 ```
+```vb
+Public Shared Function AddFormula(Of T As Formula)() As Boolean
+```
 #### Type Parameters
 * `T` A subtype of [Formula](#).
 #### Returns
@@ -218,6 +247,9 @@ public static bool AddFormula<T>() where T : Formula
 Adds a formula, given the [Type](https://docs.microsoft.com/en-us/dotnet/api/system.type) parameter.
 ```csharp
 public static bool AddFormula(Type type)
+```
+```vb
+Public Shared Function AddFormula(type As Type) As Boolean
 ```
 #### Parameters
 `type` [Type](https://docs.microsoft.com/en-us/dotnet/api/system.type) - A [Type](https://docs.microsoft.com/en-us/dotnet/api/system.type) representing the subtype of [Formula](#).
