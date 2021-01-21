@@ -1,6 +1,6 @@
 Welcome to the BattleRegeneration wiki!
 
-For formula definitions, see [Formula class](Formula-class).
+For formula definitions, see [Formula class](Formula-class) and [RegenDataInfo Class](RegenDataInfo-class).
 
 For localization, see [Localization](Localization)
 
