@@ -13,6 +13,11 @@ Public NotInheritable Class RegenDataInfo
 
 Inheritance [Object](https://docs.microsoft.com/en-us/dotnet/api/system.object) -> RegenDataInfo
 
+### Table of Contents
+* [Examples](#Examples)
+* [Remarks](#Remarks)
+* [Properties](#Properties)
+
 ## Examples
 C# (copied from 00_builtin.battleregen.cs)
 ```cs
