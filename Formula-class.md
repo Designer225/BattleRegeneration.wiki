@@ -16,6 +16,12 @@ Inheritance [Object](https://docs.microsoft.com/en-us/dotnet/api/system.object) 
 
 Implements [IComparable](https://docs.microsoft.com/en-us/dotnet/api/system.icomparable-1)\<[Formula](#)\>
 
+**Table of Contents**
+* [Examples](#Examples)
+* [Remarks](#Remarks)
+* [Properties](#Properties)
+* [Methods](#Methods)
+
 ## Examples
 C# (copied from 00_builtin.battleregen.cs)
 ```cs
@@ -143,6 +149,12 @@ If doing the first approach, Battle Regeneration will compile the code file and 
 Formulas are sorted, first by [`Priority`](#priority), then by [`Id`](#id). `Id` must be defined, while `Priority` defaults to 0. Formulas predefined by Battle Regeneration each have a priority of [`Int32.MinValue`](https://docs.microsoft.com/en-us/dotnet/api/system.int32.minvalue), but in most cases you do not need to override `Priority`. You must define [`Name`](#name) and [`Calculate()`](#CalculateRegenDataInfo), as well, but that's about it.
 
 ## Properties
+| Property | Description |
+| --- | --- |
+| [Formulas](#Formulas) | Returns a list of formulas loaded by the mod. |
+| [Name](#Name) | The name of the formula. |
+| [Id](#Id) | The ID of the formula. |
+| [Priority](#Priority) | The priority of the formula in a list of `Formula`s. A `Formula` with a lower `Priority` is placed ahead in such a list. The default value is 0. |
 ### Formulas
 Returns a list of formulas loaded by the mod.
 ```csharp
@@ -176,6 +188,14 @@ public virtual int Priority => 0;
 Public Overridable ReadOnly Property Priority As Integer = 0
 ```
 ## Methods
+| Method | Description |
+| --- | --- |
+| [ToString()](#ToString) | Returns the localized name of the formula. |
+| [Calculate(RegenDataInfo)](#CalculateRegenDataInfo) | Performs calculation with this formula, given regeneration data, and returns a value. |
+| [Calculate(Agent, Double, Double)](#CalculateAgent-Double-Double) | **Obsolete.**<br />Performs calculation with this formula, given regeneration data, and returns a value. |
+| [CompareTo(Formula)](#CompareToFormula) | Compares the current formula with the other formula. |
+| [AddFormula\<T\>()](#AddFormulaT) | Adds a formula, given the type parameter. If two formulas with the same exists, the one being added will replace the other. |
+| [AddFormula(Type)](#AddFormulaType) | Adds a formula, given the type parameter. If two formulas with the same exists, the one being added will replace the other. |
 ### ToString()
 Returns the localized name of the formula.
 ```csharp
@@ -216,7 +236,7 @@ Public Overridable Function Calculate(agent As TaleWorlds.MountAndBlade.Agent, r
 * `regenTime` [Double](https://docs.microsoft.com/en-us/dotnet/api/system.double) - The time it takes for the specified agent to be fully healed from zero.
 #### Returns
 [Double](https://docs.microsoft.com/en-us/dotnet/api/system.double) - The modified regeneration rate.
-### CompareTo()
+### CompareTo(Formula)
 Compares the current formula with the other formula. Formulas are sorted first by `Priority` and then by `Id`.
 ```csharp
 public int CompareTo(Formula other)
