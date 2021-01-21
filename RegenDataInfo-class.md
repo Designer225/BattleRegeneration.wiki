@@ -13,7 +13,7 @@ Public NotInheritable Class RegenDataInfo
 
 Inheritance [Object](https://docs.microsoft.com/en-us/dotnet/api/system.object) -> RegenDataInfo
 
-### Table of Contents
+**Table of Contents**
 * [Examples](#Examples)
 * [Remarks](#Remarks)
 * [Properties](#Properties)
@@ -49,6 +49,14 @@ VB (copied from 01_vb.battleregen.vb)
 This class replaces the parameters passed in the now-deprecated [Formula.Calcuate(Agent, Double, Double)](Formula-class#calculateagent-double-double), and contains the regeneration data needed for a formula to work. This is done to allow for future introduction of properties hopefully without breaking existing formulas. When Battle Regeneration uses a formula, it passes an instance of this object for the formula to do work.
 
 ## Properties
+| Property | Description |
+| --- | --- |
+| [Agent](#Agent) | The agent to be healed. |
+| [HealthLimit](#HealthLimit) | The health limit of the agent. The original health limit can be obtained through `Agent.HealthLimit`. |
+| [RegenRate](#RegenRate) | The regeneration rate for the agent. |
+| [RegenTime](#RegenTime) | The time it takes for the agent to heal from zero to the health limit. |
+| [OriginalRegenTime](#OriginalRegenTime) | The time it takes for the agent to heal from zero to full health. |
+
 ### Agent
 The agent to be healed.
 ```cs
