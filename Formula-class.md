@@ -184,7 +184,7 @@ public override string ToString()
 ```vb
 Public Overrides Function ToString() As String
 ```
-### Calculate([RegenDataInfo](RegenDataInfo-class))
+### Calculate(RegenDataInfo)
 Performs calculation with this formula, given regeneration data, and returns a value. Subclasses should provide their own implementation of this method, for this method returns zero by default.
 ```cs
 public virtual double Calculate(RegenDataInfo data)
