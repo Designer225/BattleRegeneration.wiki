@@ -194,8 +194,8 @@ Public Overridable ReadOnly Property Priority As Integer = 0
 | [Calculate(RegenDataInfo)](#CalculateRegenDataInfo) | Performs calculation with this formula, given regeneration data, and returns a value. |
 | [Calculate(Agent, Double, Double)](#CalculateAgent-Double-Double) | **Obsolete.**<br />Performs calculation with this formula, given regeneration data, and returns a value. |
 | [CompareTo(Formula)](#CompareToFormula) | Compares the current formula with the other formula. |
-| [AddFormula\<T\>()](#AddFormulaT) | Adds a formula, given the type parameter. If two formulas with the same exists, the one being added will replace the other. |
-| [AddFormula(Type)](#AddFormulaType) | Adds a formula, given the type parameter. If two formulas with the same exists, the one being added will replace the other. |
+| [AddFormula\<T\>()](#AddFormulaT) | Adds a formula, given the type parameter. If two formulas with the same [Id](#id) exists, the one being added will replace the other. |
+| [AddFormula(Type)](#AddFormulaType) | Adds a formula, given the type parameter. If two formulas with the same [Id](#id) exists, the one being added will replace the other. |
 ### ToString()
 Returns the localized name of the formula.
 ```csharp
