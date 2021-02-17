@@ -251,7 +251,7 @@ Public Function CompareTo(other As Formula) As Integer Implements System.ICompar
 #### Implements
 [CompareTo(T)](https://docs.microsoft.com/en-us/dotnet/api/system.icomparable-1.compareto)
 ### AddFormula\<T\>()
-Adds a formula, given the type parameter. If two formulas with the same <see cref="Id"/> exists, the one being added will replace the other.
+Adds a formula, given the type parameter. If two formulas with the same [Id](#id) exists, the one being added will replace the other.
 ```csharp
 public static bool AddFormula<T>() where T : Formula
 ```
@@ -263,7 +263,7 @@ Public Shared Function AddFormula(Of T As Formula)() As Boolean
 #### Returns
 [Boolean](https://docs.microsoft.com/en-us/dotnet/api/system.boolean) - Whether the addition is successful.
 ### AddFormula(Type)
-Adds a formula, given the type parameter. If two formulas with the same <see cref="Id"/> exists, the one being added will replace the other.
+Adds a formula, given the type parameter. If two formulas with the same [Id](#id) exists, the one being added will replace the other.
 ```csharp
 public static bool AddFormula(Type type)
 ```
