@@ -1,6 +1,6 @@
 Welcome to the BattleRegeneration wiki!
 
-For formula definitions, see [Formula class](Formula-class) and [RegenDataInfo Class](RegenDataInfo-class).
+For up-to-date formula definitions, use BattleRegen.xml from the mod's bin/Win64_Shipping_Client folder. Formula definitions on the wiki pages ([Formula class](Formula-class) and [RegenDataInfo Class](RegenDataInfo-class)) are not always up-to-date.
 
 For localization, see [Localization](Localization)
 
