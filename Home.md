@@ -1,8 +1,8 @@
 Welcome to the BattleRegeneration wiki!
 
-For up-to-date formula definitions, use BattleRegen.xml from the mod's bin/Win64_Shipping_Client folder. Formula definitions on the wiki pages ([Formula class](Formula-class) and [RegenDataInfo Class](RegenDataInfo-class)) are not always up-to-date.
+For up-to-date formula definitions, see BattleRegen.xml from the mod's bin/Win64_Shipping_Client folder. For localization, see eng_module_strings.xml from ModuleData/Languages folder.
 
-For localization, see [Localization](Localization)
+API definitions and localization keys are not always up-to-date.
 
 ## How to Create A Formula
 Some C# or Visual Basic knowledge is required. [C# tutorial here.](https://www.tutorialspoint.com/csharp/index.htm) [VB tutorial here.](https://www.tutorialspoint.com/vb.net/index.htm)
